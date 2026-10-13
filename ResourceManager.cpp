@@ -853,6 +853,11 @@ bool ResourceManager::GetDetectionEnabled()
     return(detection_enabled);
 }
 
+bool ResourceManager::GetDetectionInProgress()
+{
+    return(DetectionManager::get()->GetDetectionInProgress());
+}
+
 unsigned int ResourceManager::GetDetectionPercent()
 {
     if(auto_connection_active && (auto_connection_client != NULL) && auto_connection_client->GetLocal())

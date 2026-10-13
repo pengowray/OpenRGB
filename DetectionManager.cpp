@@ -560,6 +560,11 @@ void DetectionManager::BeginDetection()
     }
 }
 
+bool DetectionManager::GetDetectionInProgress()
+{
+    return(detection_in_progress.load());
+}
+
 unsigned int DetectionManager::GetDetectionPercent()
 {
     return(detection_percent.load());

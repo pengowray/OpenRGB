@@ -592,6 +592,19 @@ void OpenRGBDialog::changeEvent(QEvent *event)
 
 void OpenRGBDialog::closeEvent(QCloseEvent *event)
 {
+    /*-----------------------------------------------------*\
+    | Process events until detection finishes. Each time    |
+    | detection registers a device, the detection thread    |
+    | waits for this thread to update the device list, so   |
+    | blocking here would deadlock if the window is closed  |
+    | during detection.                                     |
+    \*-----------------------------------------------------*/
+    while(ResourceManager::get()->GetDetectionInProgress())
+    {
+        QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+
     ResourceManager::get()->WaitForDetection();
 
     if (IsMinimizeOnClose() && !this->isHidden() && event->spontaneous())

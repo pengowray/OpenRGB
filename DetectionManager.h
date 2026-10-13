@@ -220,6 +220,7 @@ public:
     \*-----------------------------------------------------*/
     void                                AbortDetection();
     void                                BeginDetection();
+    bool                                GetDetectionInProgress();
     unsigned int                        GetDetectionPercent();
     std::string                         GetDetectionString();
     void                                WaitForDetection();

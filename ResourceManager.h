@@ -123,6 +123,7 @@ public:
     | Functions to manage detection                         |
     \*-----------------------------------------------------*/
     bool                                GetDetectionEnabled();
+    bool                                GetDetectionInProgress();
     unsigned int                        GetDetectionPercent();
     std::string                         GetDetectionString();
     void                                HandleDetectionComplete();
